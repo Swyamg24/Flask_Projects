@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Link Not Found{% endblock %}
+
+{% block content %}
+    <div class="center-content">
+        <h2>404 - Link Not Found</h2>
+        <p>Sorry, the link you are looking for does not exist or may have been removed.</p>
+        <a href="{{ url_for('index') }}" class="button">Go back home</a>
+    </div>
+{% endblock %}

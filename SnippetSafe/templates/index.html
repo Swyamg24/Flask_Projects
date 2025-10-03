@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}All Snippets{% endblock %}
+
+{% block content %}
+    <h2>All Code Snippets</h2>
+    <div class="filter-section">
+        <form method="GET" action="{{ url_for('index') }}">
+            <input type="text" name="tag" placeholder="Filter by tag (e.g., python)" value="{{ filter or '' }}">
+            <button type="submit">Filter</button>
+            <a href="{{ url_for('index') }}">Clear</a>
+        </form>
+    </div>
+    <div class="snippet-list">
+        {% for snippet in snippets %}
+            <div class="snippet-card">
+                <h3>{{ snippet.title }}</h3>
+                <p><strong>Language:</strong> {{ snippet.language }}</p>
+                {% if snippet.tags %}
+                <div class="tags">
+                    <strong>Tags:</strong>
+                    {% for tag in snippet.tags.split(',') %}
+                        <a href="{{ url_for('index', tag=tag.strip()) }}" class="tag">{{ tag.strip() }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="card-actions">
+                    <a href="{{ url_for('view_snippet', id=snippet.id) }}" class="button">View</a>
+                    <a href="{{ url_for('edit_snippet', id=snippet.id) }}" class="button-secondary">Edit</a>
+                </div>
+            </div>
+        {% else %}
+            <p>No snippets found. <a href="{{ url_for('add_snippet') }}">Add one now!</a></p>
+        {% endfor %}
+    </div>
+{% endblock %}
